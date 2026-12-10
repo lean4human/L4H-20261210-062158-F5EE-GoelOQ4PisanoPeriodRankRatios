@@ -1,3 +1,26 @@
+# Goel’s OQ4 on Fibonacci Pisano-period-to-rank ratios
+
+## Original statement
+
+Let $(F_m)_{m\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$. For a positive integer $n$, let $\pi(n)$ be the least positive integer $t$ such that $F_{m+t}\equiv F_m\pmod n$ for every $m\ge 0$. For a prime $p$, let $z(p)$ be the least positive integer $k$ such that $p\mid F_k$.
+
+A Sophie Germain prime is a prime $q$ for which $2q+1$ is also prime. Is the following equality of sets of natural numbers true?
+$$
+\left\{\frac{\pi(q)}{z(2q+1)} : q>5,\ q\text{ is a Sophie Germain prime},\ z(2q+1)\mid\pi(q)\right\}
+=
+\{1,3,5,\ldots\}.
+$$
+
+## Source or original work
+
+Aradhya Goel, Sophie Germain Primes and the Totient of Fibonacci Numbers, arXiv:2604.17847v3 (22 April 2026). §10, p. 10, OQ4.
+
+## Definitions and assumptions
+
+The variable $q$ ranges over primes greater than $5$ for which $2q+1$ is prime and $z(2q+1)\mid\pi(q)$. The quotient is taken in the natural numbers.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
