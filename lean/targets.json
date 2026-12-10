@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062158-F5EE-GoelOQ4PisanoPeriodRankRatios",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $(F_m)_{m\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$. For a positive integer $n$, let $\\pi(n)$ be the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every $m\\ge 0$. For a prime $p$, let $z(p)$ be the least positive integer $k$ such that $p\\mid F_k$.\n\nA Sophie Germain prime is a prime $q$ for which $2q+1$ is also prime. Is the following equality of sets of natural numbers true?\n$$\n\\left\\{\\frac{\\pi(q)}{z(2q+1)} : q>5,\\ q\\text{ is a Sophie Germain prime},\\ z(2q+1)\\mid\\pi(q)\\right\\}\n=\n\\{1,3,5,\\ldots\\}.\n$$",
+          "title": "Goel’s OQ4 on Fibonacci Pisano-period-to-rank ratios",
+          "value": "The question asks whether every positive odd integer occurs as a quotient of a Fibonacci period by a rank of apparition at the associated prime."
+        },
+        "zh": {
+          "statement": "设 $(F_m)_{m\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{m+2}=F_{m+1}+F_m$。对正整数 $n$，皮萨诺周期 $\\pi(n)$ 是使所有 $m\\ge 0$ 都满足 $F_{m+t}\\equiv F_m\\pmod n$ 的最小正整数 $t$。对素数 $p$，出现秩 $z(p)$ 是使 $p\\mid F_k$ 成立的最小正整数 $k$。\n\n若 $q$ 和 $2q+1$ 都是素数，则称 $q$ 为索菲·热尔曼素数。以下两个自然数集合是否相等？\n$$\n\\left\\{\\frac{\\pi(q)}{z(2q+1)} : q>5,\\ q\\text{ 为索菲·热尔曼素数},\\ z(2q+1)\\mid\\pi(q)\\right\\}\n=\n\\{1,3,5,\\ldots\\}.\n$$",
+          "title": "Goel 问题 OQ4：斐波那契数列的皮萨诺周期与出现秩之比",
+          "value": "本题询问每个正奇数能否写成斐波那契数列在素数 $q$ 下的周期与其在关联素数 $2q+1$ 下的出现秩之比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aradhya Goel"
+        ],
+        "locator": "arXiv:2604.17847v3, §10, p. 10, OQ4. The definitions are in §1, p. 1. The prime domain is explicit in §6, Theorem 6.2, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Aradhya Goel poses OQ4 in §10. In the same version, Lemma 6.3 gives π(q) ∣ 2(q+1) and Theorem 7.1 gives q ≡ 8 (mod 15) under the OQ4 hypotheses. Thus 5 does not divide 2(q+1), or π(q), or any exact quotient π(q)/z(2q+1). The odd number 5 is therefore missing. The cited TrureTuring declaration formally refutes the full set equality.",
+        "revision": "5abf7e1692325d5784188a721159dbe523fcc6e5",
+        "sha256": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169"
+      },
+      "state": "preparing",
+      "target_digest": "94d4a1283cdbaf03c7b81b38ef7807658853684f2e8dde590ab8ae38b1570f1c"
+    }
+  }
 }
