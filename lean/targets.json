@@ -24,6 +24,30 @@
           "value": "本题询问每个正奇数能否写成斐波那契数列在素数 $q$ 下的周期与其在关联素数 $2q+1$ 下的出现秩之比。"
         }
       },
+      "review": {
+        "boundary_cases": "Period shifts and rank indices are strictly positive. The natural period condition includes index zero, and the prime witness must exceed five.",
+        "correspondence": {
+          "conclusion": "The set of all witnessed natural quotients π(q)/z(2q+1) equals the set of positive odd natural numbers.",
+          "correspondence": "The frozen README names both positive minima and the exact quotient. The target uses sInf over natural candidates and set equality with the same eligibility predicates and Odd.",
+          "definitions": "Use the ordinary Fibonacci recurrence, the least positive shift preserving all residues, and the least positive index of a term divisible by the associated prime.",
+          "hypotheses": "The witness q is prime, 2q+1 is prime, q>5, and the rank at 2q+1 divides the period at q.",
+          "reviewer": "site-review-vTWD_iL7Nhd1EmkXr8R7TYcEOm5rfpgk3_NxPMkjWmk",
+          "scope": "The target fixes the equality in Goel OQ4 over the standing Sophie Germain prime domain. Sections 1 and 6 give the definitions and this domain.",
+          "source_statement": "Goel §10 p. 10 OQ4 asks if the eligible Fibonacci period-to-rank ratios form the set of all odd values in the natural-number domain."
+        },
+        "dependencies": "The frozen target depends on Mathlib Nat.fib, Nat.Prime, arithmetic, natural infimum, sets and Odd. The proof adapter cites the fixed TrureTuring result.",
+        "domains": "The period modulus and rank argument used in the proposition are the primes q and 2q+1 respectively. Indices, the witness, and quotient values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "ff0b2215b9160fe047e6cf8db24553a5206ae75ffd7180784a12aac2cb2d4da5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e676b6ef72621ae4e28cf4183eeafcbef0ddf67db4a6a7ab2ee8154173b34e8"
+        },
+        "nonvacuity": "Example 8.2 gives q = 53, p = 107, π(q) = 108, and z(p) = 36, yielding the quotient 3 on the stated domain.",
+        "preparer": "site-publication-5abf7e1692325d5784188a721159dbe523fcc6e5",
+        "reviewer": "site-review-vTWD_iL7Nhd1EmkXr8R7TYcEOm5rfpgk3_NxPMkjWmk",
+        "source_sha256": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169",
+        "target_digest": "94d4a1283cdbaf03c7b81b38ef7807658853684f2e8dde590ab8ae38b1570f1c"
+      },
       "source": {
         "authors": [
           "Aradhya Goel"
@@ -34,7 +58,7 @@
         "revision": "5abf7e1692325d5784188a721159dbe523fcc6e5",
         "sha256": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "94d4a1283cdbaf03c7b81b38ef7807658853684f2e8dde590ab8ae38b1570f1c"
     }
   }

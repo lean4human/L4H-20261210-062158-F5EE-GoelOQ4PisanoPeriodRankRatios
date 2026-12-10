@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(F_m)_{m\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$.",
+      "id": "fibonacci",
+      "lean_fragment": "Nat.fib (m + k) % n = Nat.fib m % n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\pi(n)$ be the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every $m\\ge 0$.",
+      "id": "pisano-period",
+      "lean_fragment": "noncomputable def GoelOQ4.pisanoPeriod (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧ ∀ m : ℕ, Nat.fib (m + k) % n = Nat.fib m % n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$, let $z(p)$ be the least positive integer $k$ such that $p\\mid F_k$.",
+      "id": "rank-of-apparition",
+      "lean_fragment": "noncomputable def GoelOQ4.zeroRank (p : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧ p ∣ Nat.fib k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Sophie Germain prime is a prime $q$ for which $2q+1$ is also prime.",
+      "id": "sophie-germain-prime",
+      "lean_fragment": "∃ q : ℕ, q.Prime ∧ (2 * q + 1).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $q$ ranges over primes greater than $5$ for which $2q+1$ is prime and $z(2q+1)\\mid\\pi(q)$.",
+      "id": "eligible-primes",
+      "lean_fragment": "∃ q : ℕ, q.Prime ∧ (2 * q + 1).Prime ∧ 5 < q ∧\n    GoelOQ4.zeroRank (2 * q + 1) ∣ GoelOQ4.pisanoPeriod q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient is taken in the natural numbers.",
+      "id": "natural-quotient",
+      "lean_fragment": "GoelOQ4.zeroRank (2 * q + 1) ∣ GoelOQ4.pisanoPeriod q ∧\n    r = GoelOQ4.pisanoPeriod q / GoelOQ4.zeroRank (2 * q + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following equality of sets of natural numbers true?\n$$\n\\left\\{\\frac{\\pi(q)}{z(2q+1)} : q>5,\\ q\\text{ is a Sophie Germain prime},\\ z(2q+1)\\mid\\pi(q)\\right\\}\n=\n\\{1,3,5,\\ldots\\}.\n$$",
+      "id": "set-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  {r : ℕ | ∃ q : ℕ, q.Prime ∧ (2 * q + 1).Prime ∧ 5 < q ∧\n    GoelOQ4.zeroRank (2 * q + 1) ∣ GoelOQ4.pisanoPeriod q ∧\n    r = GoelOQ4.pisanoPeriod q / GoelOQ4.zeroRank (2 * q + 1)} =\n    {r : ℕ | Odd r}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5abf7e1692325d5784188a721159dbe523fcc6e5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target formalizes the two least positive definitions and the full set equality. The proposed proof file cites the fixed TrureTuring negation of that equality.",
+      "credit": "Aradhya Goel poses OQ4 in arXiv:2604.17847v3, §10. Goel’s Lemma 6.3 and Theorem 7.1 together exclude the odd value 5. TrureTuring records the formal disproof.",
+      "motivation": "The oddness of the eligible quotients gives one inclusion. OQ4 asks whether varying the Sophie Germain prime attains every positive odd value.",
+      "statement": "Let $(F_m)_{m\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$. For a positive integer $n$, let $\\pi(n)$ be the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every $m\\ge 0$. For a prime $p$, let $z(p)$ be the least positive integer $k$ such that $p\\mid F_k$.\n\nA Sophie Germain prime is a prime $q$ for which $2q+1$ is also prime. Is the following equality of sets of natural numbers true?\n$$\n\\left\\{\\frac{\\pi(q)}{z(2q+1)} : q>5,\\ q\\text{ is a Sophie Germain prime},\\ z(2q+1)\\mid\\pi(q)\\right\\}\n=\n\\{1,3,5,\\ldots\\}.\n$$",
+      "title": "Goel’s OQ4 on Fibonacci Pisano-period-to-rank ratios"
+    },
+    "zh": {
+      "contribution": "Lean4Human 目标用最小正周期和最小正零下标表述完整集合等式。拟提交的解答引用 TrureTuring 固定提交中对该等式的否证。",
+      "credit": "Aradhya Goel 在 arXiv:2604.17847v3 第 10 节提出 OQ4。同版引理 6.3 与定理 7.1 合用排除比值 5。形式化否证由 TrureTuring 提供。",
+      "motivation": "满足整除条件的索菲·热尔曼素数给出的比值都是正奇数。问题进一步问每个正奇数是否都能以这种方式取得。",
+      "statement": "设 $(F_m)_{m\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{m+2}=F_{m+1}+F_m$。对正整数 $n$，皮萨诺周期 $\\pi(n)$ 是使所有 $m\\ge 0$ 都满足 $F_{m+t}\\equiv F_m\\pmod n$ 的最小正整数 $t$。对素数 $p$，出现秩 $z(p)$ 是使 $p\\mid F_k$ 成立的最小正整数 $k$。\n\n若 $q$ 和 $2q+1$ 都是素数，则称 $q$ 为索菲·热尔曼素数。以下两个自然数集合是否相等？\n$$\n\\left\\{\\frac{\\pi(q)}{z(2q+1)} : q>5,\\ q\\text{ 为索菲·热尔曼素数},\\ z(2q+1)\\mid\\pi(q)\\right\\}\n=\n\\{1,3,5,\\ldots\\}.\n$$",
+      "title": "Goel 问题 OQ4：斐波那契数列的皮萨诺周期与出现秩之比"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062158-F5EE-GoelOQ4PisanoPeriodRankRatios",
+  "review_scope": {
+    "boundary_cases": "Period shifts and rank indices are strictly positive. The natural period condition includes index zero, and the prime witness must exceed five.",
+    "correspondence": {
+      "conclusion": "The set of all witnessed natural quotients π(q)/z(2q+1) equals the set of positive odd natural numbers.",
+      "correspondence": "The frozen README names both positive minima and the exact quotient. The target uses sInf over natural candidates and set equality with the same eligibility predicates and Odd.",
+      "definitions": "Use the ordinary Fibonacci recurrence, the least positive shift preserving all residues, and the least positive index of a term divisible by the associated prime.",
+      "hypotheses": "The witness q is prime, 2q+1 is prime, q>5, and the rank at 2q+1 divides the period at q.",
+      "reviewer": "site-review-vTWD_iL7Nhd1EmkXr8R7TYcEOm5rfpgk3_NxPMkjWmk",
+      "scope": "The target fixes the equality in Goel OQ4 over the standing Sophie Germain prime domain. Sections 1 and 6 give the definitions and this domain.",
+      "source_statement": "Goel §10 p. 10 OQ4 asks if the eligible Fibonacci period-to-rank ratios form the set of all odd values in the natural-number domain."
+    },
+    "dependencies": "The frozen target depends on Mathlib Nat.fib, Nat.Prime, arithmetic, natural infimum, sets and Odd. The proof adapter cites the fixed TrureTuring result.",
+    "domains": "The period modulus and rank argument used in the proposition are the primes q and 2q+1 respectively. Indices, the witness, and quotient values are natural numbers.",
+    "nonvacuity": "Example 8.2 gives q = 53, p = 107, π(q) = 108, and z(p) = 36, yielding the quotient 3 on the stated domain.",
+    "preparer": "site-publication-5abf7e1692325d5784188a721159dbe523fcc6e5",
+    "reviewer": "site-review-vTWD_iL7Nhd1EmkXr8R7TYcEOm5rfpgk3_NxPMkjWmk",
+    "source_sha256": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169",
+    "target_digest": "94d4a1283cdbaf03c7b81b38ef7807658853684f2e8dde590ab8ae38b1570f1c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aradhya Goel"
+    ],
+    "locator": "arXiv:2604.17847v3, §10, p. 10, OQ4. The definitions are in §1, p. 1. The prime domain is explicit in §6, Theorem 6.2, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Aradhya Goel poses OQ4 in §10. In the same version, Lemma 6.3 gives π(q) ∣ 2(q+1) and Theorem 7.1 gives q ≡ 8 (mod 15) under the OQ4 hypotheses. Thus 5 does not divide 2(q+1), or π(q), or any exact quotient π(q)/z(2q+1). The odd number 5 is therefore missing. The cited TrureTuring declaration formally refutes the full set equality.",
+    "revision": "5abf7e1692325d5784188a721159dbe523fcc6e5",
+    "sha256": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169"
+  },
+  "source_digest": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169",
+  "sources": {
+    "README.md": {
+      "sha256": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least positive period of the Fibonacci sequence modulo `n`. -/\nnoncomputable def GoelOQ4.pisanoPeriod (n : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧ ∀ m : ℕ, Nat.fib (m + k) % n = Nat.fib m % n}\n\n/-- The least positive Fibonacci index with a term divisible by `p`. -/\nnoncomputable def GoelOQ4.zeroRank (p : ℕ) : ℕ :=\n  sInf {k : ℕ | 0 < k ∧ p ∣ Nat.fib k}\n\n/-- Goel, arXiv:2604.17847v3, §10, OQ4. -/\ndef wishpool_target_prop : Prop :=\n  {r : ℕ | ∃ q : ℕ, q.Prime ∧ (2 * q + 1).Prime ∧ 5 < q ∧\n    GoelOQ4.zeroRank (2 * q + 1) ∣ GoelOQ4.pisanoPeriod q ∧\n    r = GoelOQ4.pisanoPeriod q / GoelOQ4.zeroRank (2 * q + 1)} =\n    {r : ℕ | Odd r}\n",
+    "state": "preparing",
+    "target_digest": "94d4a1283cdbaf03c7b81b38ef7807658853684f2e8dde590ab8ae38b1570f1c"
+  },
+  "target_id": "proposition"
+}

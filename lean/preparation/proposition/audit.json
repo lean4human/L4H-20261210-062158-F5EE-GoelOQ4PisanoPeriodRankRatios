@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one supply the initial values. The first index produced by the recurrence is two.",
+      "clause": "fibonacci",
+      "conclusion": "The frozen period definition compares residues of this same sequence at m+k and m.",
+      "definitions": "Mathlib Nat.fib has initial values zero and one and adds consecutive terms at the next index.",
+      "dependencies": "The target takes Nat.fib from Mathlib for both the period and the rank of apparition.",
+      "hypotheses": "The indexing convention begins at F₀ = 0 and F₁ = 1, as in the displayed source recurrence.",
+      "nonvacuity": "The two initial values and the addition recurrence determine a Fibonacci term at every natural index.",
+      "quantifiers": "The sequence is indexed by every natural number, and the recurrence applies to every natural m.",
+      "scope_and_credit": "The frozen explanation makes explicit the standard Fibonacci sequence used by Goel in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes m = 0 and excludes the zero shift. The quotient uses a prime modulus q > 5.",
+      "clause": "pisano-period",
+      "conclusion": "The remainder equality is the stated congruence, and sInf selects the least admissible positive shift.",
+      "definitions": "The least positive shift preserving all residues is the period of the sequence modulo n used by Goel.",
+      "dependencies": "Nat.fib provides the sequence, natural remainder expresses congruence, and sInf uses the natural order.",
+      "hypotheses": "The source supplies a positive modulus. In the target this definition is used at the prime q.",
+      "nonvacuity": "For positive n the Fibonacci update is invertible on finitely many residue pairs, so a positive return exists.",
+      "quantifiers": "The infimum ranges over positive shifts k, and its condition must hold at every natural index m.",
+      "scope_and_credit": "Goel §1 defines the Pisano period of the residue sequence. The frozen README spells out least positive period.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-index guard excludes F₀ even though it is divisible by every prime.",
+      "clause": "rank-of-apparition",
+      "conclusion": "The Lean condition p ∣ Nat.fib k preserves the direction of divisibility and selects the first positive index.",
+      "definitions": "The source defines the rank of apparition as the first positive index of a Fibonacci term divisible by p.",
+      "dependencies": "The rank uses Mathlib Nat.fib and natural divisibility, with a natural-number infimum for the minimum.",
+      "hypotheses": "The declared function can take any natural p. The prime guard applies at the only target argument, 2q+1.",
+      "nonvacuity": "The positive period modulo p supplies an index with residue F₀ = 0, so the eligible rank family is nonempty.",
+      "quantifiers": "For the chosen prime p the infimum ranges over natural k with k positive and p dividing Nat.fib k.",
+      "scope_and_credit": "Goel §1 defines z(p) for prime p, and OQ4 uses it at the associated prime 2q+1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Sophie Germain predicate alone allows q = 3 or 5. The separate strict bound excludes both from OQ4.",
+      "clause": "sophie-germain-prime",
+      "conclusion": "The conjunction q.Prime and (2 * q + 1).Prime gives precisely the stated prime predicate.",
+      "definitions": "A Sophie Germain prime is a prime whose associated number 2q+1 is also prime.",
+      "dependencies": "Mathlib Nat.Prime is applied to natural q and the natural arithmetic expression 2 * q + 1.",
+      "hypotheses": "The two prime conditions apply together to the same q, with the bound and alignment stated in the next clause.",
+      "nonvacuity": "Goel Example 8.2 gives q = 53 with associated prime 107, satisfying both prime predicates.",
+      "quantifiers": "A natural witness q must satisfy both primality predicates, one on q and one on 2q+1.",
+      "scope_and_credit": "Goel §1 states the prime rank domain, and §6 Theorem 6.2 gives the explicit Sophie Germain setting for OQ4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard is strict at five and also excludes three. A composite 2q+1 cannot be a rank argument here.",
+      "clause": "eligible-primes",
+      "conclusion": "The conjunction restricts exactly which primes can witness membership in the period-to-rank value set.",
+      "definitions": "The condition combines the Sophie Germain predicate, the strict lower bound, and rank dividing period.",
+      "dependencies": "Natural primality, the frozen least positive rank and period, and natural divisibility are the only ingredients.",
+      "hypotheses": "The target retains q prime, 2q+1 prime, q strictly above five, and z(2q+1) dividing π(q).",
+      "nonvacuity": "Example 8.2 exhibits q = 53 with rank 36 and period 108, so the prime and alignment conditions can hold together.",
+      "quantifiers": "Each member of the left set requires an existential natural q satisfying the entire displayed conjunction.",
+      "scope_and_credit": "The explicit domain comes from Goel §1 and §6 Theorem 6.2. The lower bound and alignment appear in OQ4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonaligned pair cannot contribute a rounded quotient. A zero rank or period is excluded by their positive definitions.",
+      "clause": "natural-quotient",
+      "conclusion": "The Lean expression r = period / rank specifies exactly the ratio in the set-builder formula.",
+      "definitions": "Nat division is applied to the Pisano period at q as numerator and to the rank at 2q+1 as denominator.",
+      "dependencies": "The two sInf definitions supply positive values on this prime domain. Nat division then agrees with exact division.",
+      "hypotheses": "The positive rank divides the period, so the denominator is nonzero and the quotient has zero remainder.",
+      "nonvacuity": "For the eligible q = 53 in Example 8.2, the positive period 108 divided by the rank 36 yields 3.",
+      "quantifiers": "One eligible q witnesses r when r is exactly the natural quotient of its period by the associated rank.",
+      "scope_and_credit": "The numerical quotient is the one in Goel §6 Theorem 6.2 and §10 OQ4, and is defined without a totient count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the right set. Five is in the right set, and the question includes all eligible q above the strict boundary.",
+      "clause": "set-equality",
+      "conclusion": "The target is the positive equality posed in OQ4. It entails both oddness of all attained ratios and attainment of every positive odd value.",
+      "definitions": "The attained values form the left set, and Odd on ℕ gives the positive odd integers 1, 3, 5 and so on.",
+      "dependencies": "This proposition uses the two frozen definitions, natural division, set extensional equality and Mathlib Odd. Goel’s conjecture on S(q) is outside its dependencies.",
+      "hypotheses": "All four admissibility conditions bind the same q, and each witness determines the exact quotient r.",
+      "nonvacuity": "The left set contains 3 by Example 8.2, while 5 is an example of a value in the right set.",
+      "quantifiers": "Equality quantifies over natural values r. Left membership requires an eligible q, and right membership requires Odd r.",
+      "scope_and_credit": "Goel poses the equality in §10. Lemma 6.3 and Theorem 7.1 jointly exclude 5, and TrureTuring supplies the fixed formal negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e676b6ef72621ae4e28cf4183eeafcbef0ddf67db4a6a7ab2ee8154173b34e8",
+  "repository": "lean4human/L4H-20261210-062158-F5EE-GoelOQ4PisanoPeriodRankRatios",
+  "reviewer_operation": "site-review-vTWD_iL7Nhd1EmkXr8R7TYcEOm5rfpgk3_NxPMkjWmk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete OQ4 assertion is a set equality in the natural-number domain. The frozen manuscript supplies the Fibonacci recurrence and both least positive definitions, explains the standing Sophie Germain prime domain of Goel §§5–7, repeats the strict cutoff and exact divisibility in OQ4, and identifies the right side as the positive odd integers. Each component has a literal counterpart in the frozen Lean file. The proposition preserves both inclusions of the equality. The separately cited formal disproof has the negated direction.",
+  "source_digest": "f2dd8dddd12699828ab67a9b147650b7799c45d93608d169544cb0bf64d42169",
+  "target_id": "proposition"
+}
